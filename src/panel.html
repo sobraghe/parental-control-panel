@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src blob: 'self'; connect-src wss: ws://localhost:*; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="Parental"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<script>if(location.protocol==="http:"&&!["localhost","127.0.0.1"].includes(location.hostname))location.replace("https:"+location.href.slice(5))</script><meta name="theme-color" content="#c80010" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#c80010" media="(prefers-color-scheme:dark)">
+<title>Parental Control</title>
+<style>
+:root{--ser:#0084ad;--red:#c80010;--foc:#006e90;--bg:#f1f1f2;--card:#fff;--ink:#2b2b2d;--mute:#5f5f64;--line:#d8d8dc;--acc:#0ab9e6;--onacc:#06232c;--bad:#c80010;--warn:#fff1d2;--warnink:#5c4300}
+@media(prefers-color-scheme:dark){:root{--ser:#0097c4;--foc:#6fdcf7;--bg:#1a1a1c;--card:#29292c;--ink:#f3f3f4;--mute:#b5b5ba;--line:#45454a;--bad:#ff8d80;--warn:#3a2f12;--warnink:#ffe0a0}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:0 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:auto;padding:0 16px 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px;margin-bottom:16px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;background:var(--red);color:#fff;box-shadow:0 0 0 100vmax var(--red);clip-path:inset(0 -100vmax)}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.big{font-size:44px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.mute{color:var(--mute);font-size:14px}.bar{height:8px;border-radius:4px;background:var(--line);margin:14px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 12px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.45;cursor:default}
+button.p{background:var(--acc);color:var(--onacc);border-color:var(--acc)}button.d{color:var(--bad);border-color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--foc);outline-offset:2px}
+#minus button,#cless{color:var(--bad);border-color:var(--bad)}#stop,#block{background:var(--red);color:#fff;border-color:var(--red)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:12px}label input,label select{display:block;width:100%;margin-top:4px;color:var(--ink);font-size:16px}
+label.c{display:flex;align-items:center;gap:10px;color:var(--ink)}label.c input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--acc)}
+.day{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:8px;margin-bottom:8px}.day select{width:100%}.today{font-weight:700}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.list{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}.six button{padding:0;min-width:0;font-variant-numeric:tabular-nums}details{margin-bottom:12px}summary{cursor:pointer;color:var(--mute);font-size:14px;padding:10px 0}.full{width:100%}#log div{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;color:var(--mute);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{color:var(--bad)}#app{padding-bottom:78px}
+#sum button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;background:none;font-weight:400;text-align:left}
+#sum button:first-child{border-top:0}#sum b{text-align:right}#sum button::after{content:"›";color:var(--mute);font-size:20px;line-height:1}#sum b{margin-left:auto}#sum .off{color:var(--bad)}
+#t-avanzate section p,#last{margin:0 0 12px}#last{margin:12px 0 0}#last:empty,#mhint:empty{display:none}#more{margin:8px 0 0}
+@media(max-width:359px){.hc button{font-size:10px}.st b{font-size:20px}}@media(min-width:700px){nav{position:static;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px}nav button{flex-direction:row;justify-content:center;gap:8px;font-size:15px}nav [aria-current]{background:var(--bg)}#app{padding-bottom:0}}
+input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;margin-left:0;margin-right:0;padding:10px 12px;line-height:24px;text-align:left}
+input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:24px}
+.list span:last-child{white-space:nowrap}.hw{display:grid;grid-template-columns:34px 1fr;margin:14px 0 4px}.ax{position:relative;height:150px;font-size:12px;color:var(--mute)}.ax span{position:absolute;right:6px;transform:translateY(-50%);white-space:nowrap}
+.hc{position:relative;display:grid;grid-template-columns:repeat(14,minmax(0,1fr))}.hc>i{position:absolute;left:0;right:0;border-top:1px solid var(--line);pointer-events:none}
+.hc button{position:relative;display:block;min-width:0;min-height:0;height:182px;padding:0;border:0;border-radius:6px;background:none;font-size:12px;font-weight:400;color:var(--mute)}
+.hc button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700}.hc button i{position:absolute;left:50%;width:min(62%,20px);transform:translateX(-50%);bottom:32px;background:var(--ser);border-radius:4px 4px 0 0}
+.hc button span{position:absolute;left:0;right:0;bottom:7px;text-align:center}
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.st b{display:block;font-size:24px;line-height:1.2}#hd h3{font-size:16px;margin:14px 0 6px}
+#prof button{display:flex;justify-content:space-between;gap:12px;width:100%;margin-top:8px;text-align:left;overflow-wrap:anywhere}#prof [aria-pressed=true]{border:2px solid var(--ser)}#prof small{font-size:14px;color:var(--mute);white-space:nowrap}#t-limiti section>p{margin:0 0 8px}
+section p.es{margin:12px 0 0!important}.es:empty{display:none}
+#seen{margin:8px 0 10px}.bt{background:#fff;color:#8f000c;border-radius:6px;padding:2px 8px;font-size:13px;flex:none}
+#app.no>:not(#notes):not(#vuoto){display:none!important}
+#ask{border:2px solid var(--ser)}#ask h2{margin-bottom:4px}#ask p{margin:0}#askm{margin:12px 0 0}#askm button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+</style></head><body><main>
+<header><h1 id="name">Parental Control</h1></header>
+<label id="lngw">Lingua / Language<select class="lng"></select></label>
+<div id="err" class="note" role="alert" hidden></div>
+<form id="login"><section>
+<h2>Collegati alla Switch</h2>
+<label>Token flespi<input id="user" type="password" required autocomplete="current-password"></label>
+<details><summary>Avanzate</summary>
+<label>Indirizzo<input id="host" required autocapitalize="none" autocorrect="off" spellcheck="false" value="mqtt.flespi.io"></label>
+<label>Porta WebSocket<input id="port" required inputmode="numeric" value="443"></label>
+<label>Password (per flespi: lascia vuoto)<input id="pass" type="password" autocomplete="off"></label>
+<label>Prefisso dei messaggi (topic_prefix)<input id="pref" autocapitalize="none" autocorrect="off" spellcheck="false" value="boreale"></label></details>
+<label class="c"><input type="checkbox" id="keep">Ricorda su questo dispositivo</label>
+<button class="p full">Collegati</button></section>
+<button type="button" id="demo" class="full">Guarda una demo</button></form>
+<div id="app" hidden>
+<nav aria-label="Sezioni">
+<button data-t="oggi" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Oggi</button>
+<button data-t="limiti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Limiti</button>
+<button data-t="storico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Storico</button>
+<button data-t="avanzate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Avanzate</button></nav>
+<label id="pickw" hidden>Console<select id="pick"></select></label>
+<div id="susp" class="note" hidden>Il controllo parentale è sospeso: adesso limiti e blocchi non valgono.<button class="full" id="relock" style="margin-top:8px">Riattiva adesso</button></div>
+<div id="notes"></div>
+<section id="vuoto" hidden><label id="pref2w">Prefisso dei messaggi (topic_prefix)<input id="pref2" autocapitalize="none" autocorrect="off" spellcheck="false"></label><button type="button" class="p full" id="riprova">Riprova</button><button type="button" class="full" id="esci2" style="margin-top:8px">Esci</button></section>
+<div id="sveg" class="note" aria-live="polite" hidden><span id="svegt"></span><button class="full" id="svegb" style="margin-top:8px">Sblocca la sveglia</button></div>
+<section id="ask" aria-live="assertive" hidden><h2 id="askt"></h2><p class="mute" id="askp"></p><div id="askq"><p class="mute" style="margin-top:12px">Quanti minuti vuoi dare?</p><div class="six" id="askm" role="group" aria-label="Quanti minuti vuoi dare?"></div></div><div class="two" id="askb"><button id="askno">Rifiuta</button><button class="p" id="asksi">Accetta</button></div></section>
+<div id="t-oggi">
+<section><div class="mute" id="conn"></div><div id="seen" class="note" hidden></div><div class="big" id="left"></div><div class="mute" id="sub"></div><div class="bar" id="barw"><i id="bar"></i></div><div id="now"></div><div id="under" class="note" style="margin:10px 0 0" hidden></div></section>
+<section><h2>Tempo di oggi</h2><div id="rest" class="note" hidden><span id="restt"></span><button class="full" id="restb" style="margin-top:8px">Ripristina</button></div><div class="mute">Aggiungi minuti</div><div class="six" id="plus"></div>
+<div class="mute" style="margin-top:12px">Togli minuti</div><div class="six" id="minus"></div>
+<details id="more"><summary>Scegli altri minuti</summary><label style="margin:0">Minuti<input id="cm" type="number" inputmode="numeric" min="1" max="180" step="1" placeholder="Da 1 a 180"></label>
+<div class="two"><button id="cless">Togli</button><button class="p" id="cadd">Aggiungi</button></div></details>
+<p class="mute" id="mhint"></p>
+<div class="two"><button id="stop">Stop per oggi</button><button id="block"></button></div>
+<p class="mute" id="last" aria-live="polite"></p></section>
+<section><h2>Impostazioni attuali</h2><div id="sum"></div></section>
+<section><h2>Giocato oggi</h2><div id="act"></div></section>
+</div>
+<div id="t-storico" hidden>
+<section><h2>Tempo di gioco</h2><div class="st"><div><span class="mute">Media al giorno</span><b id="havg"></b></div><div><span class="mute">Totale</span><b id="htot"></b></div></div><p class="mute" id="hper" style="margin:4px 0 0"></p>
+<div class="hw"><div class="ax" id="hax" aria-hidden="true"></div><div class="hc" id="hc" role="group" aria-label="Minuti giocati negli ultimi 14 giorni"></div></div>
+<p class="mute" style="margin:0">Scegli un giorno per vedere a cosa ha giocato.</p><div id="hd" aria-live="polite"></div>
+<details style="margin:8px 0 0"><summary>Elenco di tutti i giorni</summary><div id="hl"></div></details></section>
+</div>
+<div id="t-limiti" hidden>
+<section><h2>Profili</h2><p class="mute" id="profp"></p><div id="prof"></div><p class="mute es" data-st="^profile$" aria-live="polite"></p></section>
+<section><h2>Limite per giorno</h2><div id="days"></div><button class="p full" id="saveDays" disabled>Salva i limiti</button><p class="mute es" data-st="^limit(s_week|_...)$" aria-live="polite"></p></section>
+<section><h2>Ora della nanna</h2><label class="c"><input type="checkbox" id="bed">Attiva</label>
+<div class="two"><label>Stop alle<input type="time" id="bs" min="16:00" max="23:59"></label><label>Si rigioca dalle<input type="time" id="be" min="05:00" max="09:00"></label></div><button class="p full" id="saveBed">Salva gli orari</button><p class="mute es" data-st="^bedtime_" aria-live="polite"></p></section>
+</div>
+<div id="t-avanzate" hidden>
+<section><h2>Stato della console</h2><p class="mute" id="syst"></p><div id="sys"></div></section>
+<section><h2>Controllo parentale</h2><p class="mute" id="pcs"></p><button class="full" id="pc"></button><p class="mute es" data-st="^parental_controls$" aria-live="polite"></p></section>
+<section><h2>Filtro per età</h2><p class="mute">Decide quali giochi si possono aprire. Non cambia i limiti di tempo.</p>
+<label>Livello<select id="lvl"><option value="none">Nessun filtro</option><option value="teen">Adolescente</option><option value="child">Bambino</option><option value="young_child">Bambino piccolo</option><option value="custom">Personalizzato</option></select></label><button class="p full" id="saveLvl" disabled>Salva il filtro</button><p class="mute es" data-st="^restriction_level$" aria-live="polite"></p></section>
+<section><h2>Ultimi comandi</h2><div id="log"><p class="mute">Nessun comando inviato.</p></div><button class="full" id="sync">Aggiorna i dati</button></section>
+<section><h2>Sblocco automatico della sveglia</h2><label class="c"><input type="checkbox" id="auto" checked>Attivo</label><p class="mute">Quando ridai tempo con la nanna impostata, la toglie per qualche secondo e la rimette. Spegnilo solo per provare se PlayGuard ci riesce da solo.</p></section>
+<section><h2>Richieste di altro tempo</h2><p class="mute">Con l'app «Ask for Time» sulla console, tuo figlio può chiedere altri minuti. La richiesta compare qui nel pannello.</p><p class="mute" id="nts"></p><p class="note" id="ntios" hidden>Su iPhone e iPad serve un passaggio in più: in Safari tocca Condividi, poi «Aggiungi alla schermata Home». Apri il pannello dalla nuova icona, inserisci il token e torna qui.</p>
+<button class="full p" id="nton">Attiva le notifiche su questo dispositivo</button><button class="full" id="ntoff" style="margin-top:8px">Disattiva su questo dispositivo</button><p class="mute" id="ntm" style="margin:12px 0 0" aria-live="polite" hidden></p>
+<details style="margin:8px 0 0"><summary>Che cosa contiene la notifica</summary><p class="mute" style="margin:0">Il nome della console, i minuti chiesti e nient'altro. La manda la console, cifrata per questo dispositivo: chi la consegna (Google, Apple o Mozilla) non può leggerla.</p></details></section>
+<section><h2>Collegamento</h2><label>Lingua<select class="lng"></select></label><p class="mute">Esci cancella il token da questo dispositivo. Per rientrare dovrai inserirlo di nuovo.</p><button class="full" id="out">Esci</button></section>
+<section><h2>Nome della console nel pannello</h2><p class="mute">Lo vedi su tutti i dispositivi da cui apri il pannello. Sulla console il nome non cambia. Se lo lasci vuoto, torna quello della console.</p><label>Nome<input id="nm" maxlength="40" autocomplete="off"></label><button class="p full" id="nmb">Salva il nome</button><p class="mute" id="nms" style="margin:12px 0 0" aria-live="polite" hidden></p></section>
+<section id="rmw" hidden><h2>Rimuovi questa console</h2><p class="mute">Cancella i suoi dati da flespi e la toglie dall'elenco. I limiti già impostati sulla console non cambiano.</p><button class="d full" id="rm">Rimuovi dall'elenco</button></section>
+</div>
+</div></main>
+<script>/*MQTT*/</script>
+<script>
+"use strict";
+/*LINGUE*/
+let LG="it",LOC="it-IT";const LK="parental-panel-lingua";
+const T=(x,...a)=>(LG==="it"?x:DZ[LG]?.[x]??DZ.en?.[x]??x).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const giorno=d=>new Date(2023,0,1+D.indexOf(d)).toLocaleDateString(LOC,{weekday:"long"}),Giorno=d=>{const x=giorno(d);return x[0].toLocaleUpperCase(LOC)+x.slice(1)};
+const orario=d=>d.toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"}),data=d=>d.toLocaleDateString(LOC,{day:"numeric",month:"long"});
+const fissi=[];
+function scegliLingua(){const nav=navigator.languages||[navigator.language||"en"];let v="";try{v=localStorage.getItem(LK)||""}catch(e){}
+  LG=DZ[v]||v==="it"?v:nav.map(x=>x.slice(0,2)).find(x=>x==="it"||DZ[x])||"en";LOC=nav.find(x=>x.slice(0,2)===LG)||LG;document.documentElement.lang=LG}
+function traduci(){
+  if(!fissi.length){const w=document.createTreeWalker(document.querySelector("main"),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const x=n.nodeValue.trim();const q=n;if(x&&!q.parentElement.closest(".lng,#name"))fissi.push([v=>q.nodeValue=v,x])}
+    for(const e of document.querySelectorAll("main [placeholder],main [aria-label]"))for(const a of ["placeholder","aria-label"])if(e.hasAttribute(a)&&!e.closest("#plus,#minus")){const x=e.getAttribute(a);fissi.push([v=>e.setAttribute(a,v),x])}}
+  for(const [f,x] of fissi)f(T(x));
+  document.querySelectorAll("[data-x],[data-m]").forEach(b=>{const m=+(b.dataset.x||b.dataset.m),q=m===60?T("un'ora"):m===1?T("1 minuto"):T("{0} minuti",m);b.setAttribute("aria-label",b.dataset.x?T("Aggiungi {0}",q):T("Togli {0}",q))});
+  document.querySelectorAll(".lng").forEach(q=>q.replaceChildren(...Object.entries(NOMI).map(([k,v])=>{const o=el("option","",v);o.value=k;o.selected=k===LG;return o})));
+  hsig="";if(!$("app").hidden)render();
+}
+const $=i=>document.getElementById(i),D=["sun","mon","tue","wed","thu","fri","sat"];
+const ID=/^[0-9a-f]{8}$/i,KEY="parental-panel"+location.pathname.replace(/[^/]*$/,"");let P="boreale"; // P: topic_prefix di link.conf
+for(const m of [1,5,10,15,30,60])for(const [id,k,sg] of [["plus","x","+"],["minus","m","−"]]){const b=document.createElement("button");b.dataset[k]=m;b.textContent=sg+(m===60?"1 h":m);if(k==="x")b.className="p";$(id).append(b)}
+let cl=null,demo=false,cons={},cur=null,dirty=false,bedDirty=false,lvlDirty=false,cmds=[],broker=false,busy=false;
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch(e){}}};
+const RK=KEY+"-ripristino";let low={};try{low=JSON.parse(localStorage.getItem(RK))||{}}catch(e){}
+const saveLow=()=>{if(!demo)try{localStorage.setItem(RK,JSON.stringify(low))}catch(e){}};
+const hm=m=>m==null?"–":m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"");
+const sopr=i=>{const c=cons[i],n=c?.["panel/name"]?.name||cons[prima(c)]?.["panel/name"]?.name;return typeof n==="string"?n.trim().slice(0,40):""};
+const bare=i=>(cons[i]?.state?.console?.name||"").replace(/\s*\(emuMMC\)$/i,"");
+const nome=i=>{const a=sopr(i);if(a)return a;const b=bare(i);return b&&Object.keys(cons).some(j=>j!==i&&cons[j].state&&bare(j)===b)?cons[i].state.console.name:b};
+const prima=c=>{const f=c?.system?.identity?.former_id;return ID.test(f||"")?f:null},vive=()=>Object.keys(cons).filter(i=>cons[i].state&&(cons[i].on||!Object.keys(cons).some(j=>j!==i&&cons[j].state&&prima(cons[j])===i)));
+const err=t=>{$("err").textContent=t||"";$("err").hidden=!t};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const LBL={add_bonus_time_15:"+15 minuti",add_bonus_time_30:"+30 minuti",add_bonus_time_60:"+1 ora",add_bonus_time:"Tempo aggiunto",max_screentime_today:"Limite di oggi",stop_today:"Stop per oggi",console_lock:"Blocco di tutti i giochi",limits_week:"Limiti dei giorni",bedtime_enabled:"Ora della nanna",bedtime_alarm:"Orario di stop",bedtime_end_time:"Orario di ripresa",parental_controls:"Controllo parentale",restriction_level:"Filtro per età",profile:"Profilo",sync_now:"Aggiornamento dati"};
+const lbl=e=>/^limit_...$/.test(e)?T("Limite di {0}",giorno(e.slice(6))):LBL[e]?T(LBL[e]):e;
+const WHY={no_such_profile:"il profilo non esiste più sulla console",expired:"scaduto: la console non era raggiungibile",timer_writes_disabled:"su PlayGuard va attivato «I comandi possono cambiare il tempo di gioco»",policy_off:"PlayGuard è impostato per rifiutare i comandi",read_only:"PlayGuard è in sola lettura",no_limit_today:"oggi non c'è un limite da allungare",console_locked:"prima sblocca i giochi",not_confirmed:"non confermato sulla console",out_of_range:"valore non ammesso",bedtime_off:"l'ora della nanna è spenta",unlock_failed:"la console non ha accettato lo sblocco",unsupported:"non supportato da questo firmware",busy:"console occupata, riprova",alarm_needed:"l'avviso di fine tempo serve: la console adesso avvisa soltanto",clock_unknown:"l'orologio della console non è impostato",clock_behind:"l'orologio della console è indietro",no_rules:"apri PlayGuard una volta sulla console",breaks_off:"le pause sono spente",gated:"sblocco non riuscito, riprova",pctl_error:"errore del controllo parentale della console",invalid:"valore non valido",unknown_entity:"comando non previsto da questa versione"};
+let conn=null,dal=0; // ultimo accesso e ora del collegamento
+function connect(c){
+  conn=c;err("");P=c.pref||"boreale";$("pref2").value=P;const local=["localhost","127.0.0.1"].includes(c.host);
+  broker=false;let ok=false;
+  cl=mqtt.connect((local?"ws":"wss")+"://"+c.host+":"+c.port+"/mqtt",{username:c.user,password:c.pass||undefined,clientId:"panel-"+Math.random().toString(16).slice(2,12),reconnectPeriod:5000,connectTimeout:12000,protocolVersion:4,queueQoSZero:false});
+  cl.on("connect",()=>{ok=true;broker=true;dal=Date.now();setTimeout(render,3100);setTimeout(controllaPush,3500);err("");store.set(c.keep?c:null);$("pass").value="";show();
+    cl.subscribe(["availability","playguard/state","playguard/activity","playguard/activity/+","playguard/week","system","playguard/names","playguard/event","panel/name","asktime/request","asktime/app","asktime/answer/set","panel/push"].map(t=>P+"/+/"+t),{qos:1},(e,g)=>{if(e||(g||[]).some(x=>x.qos>2))err(T("Il broker non permette a questo token di leggere {0}. Controlla le autorizzazioni.",P+"/#"))})});
+  cl.on("close",()=>{broker=false;if(ok)render();else err(T("Collegamento non riuscito. Controlla la connessione a internet e riprova."))});
+  cl.on("error",e=>{if(/not authorized|bad user/i.test(e.message)){const m=T("Token non corretto o scaduto.");leave();err(m)}});
+  cl.on("message",(t,p)=>msg(t,p.toString()));
+}
+function msg(t,s){
+  if(!t.startsWith(P+"/"))return;const m=t.slice(P.length+1).split("/"),id=m[0];if(!ID.test(id))return;
+  const k=m.slice(1).join("/"),c=cons[id]||(cons[id]={});
+  if(k==="availability"){const o=s==="online";if(c.on&&!o)c.lost=Date.now();if(!c.on&&o)c.f=0;c.on=o;segna(id,c)}
+  else{let j;try{j=s?JSON.parse(s):null}catch(e){return}for(const q of [j,j?.activity_today])if(q?.now_playing&&!q.now_playing.app_id&&!q.now_playing.name)q.now_playing=null; /* nessun gioco: oggetto con campi vuoti */ if(j?.timer?.spent_raw_min!=null)j.timer.used_min=j.timer.spent_raw_min; /* il contatore della console: used_min (limite meno rimasto) sbaglia quando la nanna viene prima */ c[k.replace("playguard/","")]=j;if(k==="playguard/event"&&j)event(id,j);if(k==="asktime/app"&&j)appAperta(id,j);if(k==="playguard/state"&&j){c.rx=Date.now();segna(id,c);avanza(id)}}
+  const f=k==="system"&&prima(c);if(f&&f!==id&&!cons[f]?.on&&low[f]){if(!low[id])low[id]=low[f];delete low[f];saveLow()}
+  vai();const a=vive();if(!a.includes(cur)){if(cur)dirty=bedDirty=lvlDirty=false;cur=a.find(i=>cons[i].state.console?.emummc)||a[0]||null}
+  render();
+}
+function event(id,e){
+  if(!/^command_/.test(e.event_type||""))return;
+  const x=cmds.find(q=>q.id===id&&q.e===e.entity&&!q.done);if(!x)return;
+  if(e.event_type==="command_waiting"){x.k="ask";x.s="in attesa di conferma sulla console"}
+  else{x.done=true;x.fin=Date.now();x.k=e.event_type==="command_applied"?"ok":"no";x.s=x.k==="ok"?"eseguito":["rifiutato: {0}",WHY[e.reason]||e.reason||T("motivo sconosciuto")]}
+  if(x.done)x.poi?.(x.k==="ok");
+}
+function order(e,v,id=cur,auto=false){
+  if(!id)return;const serve=!auto&&ridaTempo(e,v)&&daSbloccare(id);if(!demo&&!broker)return err(T("Non sei collegato al broker: comando non inviato."));err("");
+  const q={id,e,t:new Date(),s:"invio…",auto};cmds.unshift(q);cmds.length=Math.min(cmds.length,12);
+  if(demo)return fake(e,v,q);
+  cl.publish(`${P}/${id}/playguard/${e}/set`,JSON.stringify({schema:1,ts:Math.floor(Date.now()/1000),value:String(v)}),{qos:1,retain:true},x=>{if(!q.done&&q.k!=="ask"){q.k=x?"err":cons[q.id]?.on?"sent":"wait";q.s=x?T("non inviato"):q.k==="sent"?T("inviato, attendo la console"):T("in attesa: la console non è collegata")}render()});
+  setTimeout(()=>{if(!q.done&&q.k==="sent"&&cons[q.id]?.on){q.s="la console non ha ancora risposto. Se PlayGuard è rimasto aperto, chiudilo: il comando partirà da solo";render()}},12000);
+  if(serve)sblocca(id);
+  render();
+}
+// Richieste dell'app «Ask for Time» (modulo asktime). Una richiesta vale 3 ore; e' chiusa quando la risposta ha lo stesso id.
+let tolta=null,inCorso=null; // esito mostrato per qualche secondo; richiesta accettata che aspetta la console
+const richiesta=id=>{const q=cons[id]?.["asktime/request"],a=cons[id]?.["asktime/answer/set"];return q&&/^[0-9a-f]{8}$/.test(q.id||"")&&q.id!==a?.id&&q.minutes>=5&&q.minutes<=180&&Date.now()/1000-q.at<10800?q:null};
+const pubJ=(t,v,f)=>{if(demo)return f?.();if(!broker)return f?.(true);cl.publish(`${P}/${t}`,JSON.stringify(v),{qos:1,retain:true},f)};
+function rispondi(id,q,ok,m=q.minutes){const a={schema:1,id:q.id,ok,minutes:m};inCorso=null;
+  pubJ(id+"/asktime/answer/set",a,e=>{if(e)err(T("Risposta non inviata. Riprova."));else{cons[id]["asktime/answer/set"]=a;tolta={t:Date.now(),x:ok?["Hai accettato: {0} in più.",hm(m)]:["Hai rifiutato la richiesta."]};setTimeout(render,8100)}render()});render()}
+let dare={};function accetta(id,q,m){
+  if(!demo&&!broker)return err(T("Non sei collegato al broker: comando non inviato."));
+  const b=[15,30,60].includes(m);order(b?"add_bonus_time_"+m:"add_bonus_time",b?"PRESS":m,id);const c=cmds[0];inCorso={id,q:q.id,c};
+  // Si dice di si' solo quando la console ha aggiunto il tempo. Se e' spenta il comando resta in attesa, e l'app non e' aperta.
+  c.poi=ok=>ok?rispondi(id,q,true,m):(inCorso=null,render());if(!demo&&!cons[id].on){c.poi=null;rispondi(id,q,true,m)}render()}
+// Se l'app era chiusa quando e' arrivata la risposta, l'agente non l'ha conservata: gliela si rimanda. Lo stesso per i telefoni da avvisare.
+function appAperta(id,j){
+  const pp=cons[id]["panel/push"];if(pp?.devs?.length&&j.key===impr(testo(pp))){const via=(j.res||"").split(",").filter(x=>/:(404|410)$/.test(x)).map(x=>x.slice(0,8)),l=pp.devs.filter(x=>!via.includes(impr(x.e)));if(l.length!==pp.devs.length){if(!l.some(x=>x.e===mio))mio=null;salvaPush(id,{...pp,devs:l})}}
+  if(!j.open||demo)return;setTimeout(()=>{if(!broker||cons[id]?.["asktime/app"]!==j)return;const a=cons[id]["asktime/answer/set"];if(j.wait&&a?.id===j.wait)pubJ(id+"/asktime/answer/set",a);const p=cons[id]["panel/push"];if(p?.d&&j.key!==impr(testo(p)))pezzi(id,p)},1500)}
+// --- notifiche: ogni telefono si iscrive nel browser; la console conserva le iscrizioni e manda da sola le notifiche ---
+const impr=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(16).padStart(8,"0")},b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),deb=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const testo=p=>[p.d,p.u,p.n,...(p.devs||[]).flatMap(x=>[x.e,x.p,x.a])].join("|"),nomeCod=id=>{let n=[...nome(id)].slice(0,30);while(encodeURIComponent(n.join("")).length>120)n.pop();return encodeURIComponent(n.join(""))};
+function pezzi(id,p){const t=testo(p),k=impr(t),n=Math.ceil(t.length/200);for(let i=0;i<Math.max(n,p.c||0);i++)setTimeout(()=>{const o=cons[id]?.["panel/push"];if(!broker||!o||testo(o)!==t)return;const w=`${P}/${id}/asktime/c${i}/set`;cl.publish(w,i<n?JSON.stringify({schema:1,k,i,n,d:t.slice(i*200,i*200+200)}):"",{qos:1,retain:true})},i*150)}
+function salvaPush(id,p){const v={schema:1,d:p.d,k:p.k,u:p.u,n:nomeCod(id),devs:p.devs.slice(-6)};v.c=Math.max(Math.ceil(testo(v).length/200),p.c||0);return new Promise(ok=>pubJ(id+"/panel/push",v,e=>{if(!e){cons[id]["panel/push"]=v;if(!demo)pezzi(id,v)}ok(!e)}))}
+const PF=KEY+"-push",puo=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window,ios=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;
+let mio=null,ntDetto="",ntFa=false;const voluta=()=>{try{return localStorage.getItem(PF)==="1"}catch(e){return false}},segnaPush=v=>{try{v?localStorage.setItem(PF,"1"):localStorage.removeItem(PF)}catch(e){}};
+const reg=()=>navigator.serviceWorker.register("sw.js?l="+LG).then(()=>navigator.serviceWorker.ready);
+async function iscrivi(){ // una chiave sola per tutte le console: il browser accetta un solo mittente per pannello
+  let p=Object.keys(cons).map(i=>cons[i]["panel/push"]).find(x=>x?.d&&x.k);
+  if(!p){const c=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]),j=await crypto.subtle.exportKey("jwk",c.privateKey);p={d:j.d,k:b64(await crypto.subtle.exportKey("raw",c.publicKey))}}
+  const g=await reg();let q=await g.pushManager.getSubscription();
+  if(q&&(!q.options?.applicationServerKey||b64(q.options.applicationServerKey)!==p.k)){await q.unsubscribe();q=null}
+  if(!q)q=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:deb(p.k)});
+  const m={e:q.endpoint,p:b64(q.getKey("p256dh")),a:b64(q.getKey("auth"))},vec=mio;if(m.e.length>590||/[|"\\\s]/.test(m.e))throw Error("endpoint");
+  let ok=true;for(const id of vive()){const o=cons[id]["panel/push"]||{devs:[]},c=(o.devs||[]).find(x=>x.e===m.e&&x.p===m.p&&x.a===m.a);if(!c||o.d!==p.d)ok=await salvaPush(id,{...o,d:p.d,k:p.k,u:location.protocol==="https:"?location.origin:"https://example.com",devs:[...(o.d===p.d?o.devs:[]).filter(x=>x.e!==m.e&&x.e!==vec),m]})&&ok}
+  mio=m.e;if(!ok)throw Error("mqtt")}
+// All'apertura: se il browser ha cambiato l'iscrizione la si aggiorna, senza chiedere niente.
+async function controllaPush(){if(!puo()||demo||!broker||ntFa||!voluta()||!vive().length)return;ntFa=true;try{if(Notification.permission==="granted")await iscrivi();else mio=null}catch(e){}ntFa=false;render()}
+async function togliPush(){let e=mio;try{const g=await navigator.serviceWorker.getRegistration(),q=await g?.pushManager.getSubscription();if(q){e=q.endpoint;await q.unsubscribe()}}catch(x){}
+  segnaPush(false);mio=null;if(e&&(broker||demo))for(const id in cons){const p=cons[id]["panel/push"];if(p?.devs?.some(x=>x.e===e))await salvaPush(id,{...p,devs:p.devs.filter(x=>x.e!==e)})}}
+// Toccando la notifica si apre il pannello sulla console che ha chiesto.
+let vuole=/^#c=([0-9a-f]{8})$/.exec(location.hash)?.[1]||null;if(vuole)try{window.history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+const vai=()=>{if(!vuole||!vive().includes(vuole))return;if(cur!==vuole){cur=vuole;dirty=bedDirty=lvlDirty=false}vuole=null};
+navigator.serviceWorker?.addEventListener("message",e=>{if(/^[0-9a-f]{8}$/.test(e.data?.c||"")){vuole=e.data.c;vai();render()}scrollTo(0,0)});
+let chiuse="";function chiudiNotifiche(){ // risposta data, anche da un altro telefono: la notifica non serve piu'
+  if(!mio||demo)return;const l=vive().filter(i=>!richiesta(i)),k=l.join()+vive().map(i=>cons[i]["asktime/request"]?.id).join();if(k===chiuse)return;chiuse=k;navigator.serviceWorker.getRegistration().then(g=>g?.getNotifications?.()).then(n=>n?.forEach(x=>{if(l.some(i=>x.tag==="ask-"+i))x.close()})).catch(()=>{})}
+function disRichiesta(){
+  const id=vive().sort((a,b)=>(b===cur)-(a===cur)).find(richiesta),q=id&&richiesta(id),s=tolta&&Date.now()-tolta.t<8000;$("ask").hidden=!q&&!s;if(!q&&!s)return;
+  $("askb").hidden=$("askq").hidden=!q;if(!q){$("askt").textContent=T(...tolta.x);$("askp").textContent="";return}
+  const c=inCorso?.q===q.id?inCorso.c:null,no=cmds.find(x=>x.id===id&&x.k==="no"&&+x.t/1000>=q.at&&/^add_bonus/.test(x.e)),n=nome(id);
+  $("askt").textContent=vive().length>1&&n?T("{0} chiede altro tempo: {1}",n,hm(q.minutes)):T("Ti chiede altro tempo: {0}",hm(q.minutes));
+  $("askp").textContent=c?T("Aggiungo il tempo…")+" "+stato(c):no?T("Tempo non aggiunto")+": "+stato(no):T("Richiesta delle {0}",orario(new Date(q.at*1000)));
+  if(dare.id!==q.id)dare={id:q.id,m:q.minutes};const l=[5,10,15,20,30,60];if(!l.includes(q.minutes))l.splice(l.findIndex(x=>x>q.minutes),1,q.minutes);
+  const sig=q.id+dare.m+LG+!!c;if($("askm").dataset.s!==sig){$("askm").dataset.s=sig;$("askm").replaceChildren(...l.map(x=>{const b=el("button","",x===60?"1 h":x);b.setAttribute("aria-label",x===60?T("un'ora"):T("{0} minuti",x));b.setAttribute("aria-pressed",x===dare.m);b.disabled=!!c;b.onclick=()=>{dare.m=x;render();$("askm").querySelector("[aria-pressed=true]")?.focus({preventScroll:true})};return b}))}
+  $("asksi").textContent=dare.m===q.minutes?T("Accetta"):T("Dai {0}",hm(dare.m));$("asksi").disabled=$("askno").disabled=!!c||!(demo||broker);$("asksi").onclick=()=>accetta(id,q,dare.m);$("askno").onclick=()=>rispondi(id,q,false)}
+function disNotifiche(){
+  const a=cons[cur]?.["asktime/app"],p=cons[cur]?.["panel/push"],l=p?.devs||[],qui=!!mio&&l.some(x=>x.e===mio),pronta=!!a&&!!p&&(demo||a.key===impr(testo(p))),esi=qui&&(a?.res||"").split(",").find(x=>x.startsWith(impr(mio)+":"))?.slice(9);
+  $("nton").hidden=qui||!demo&&!puo();$("ntoff").hidden=!qui;$("ntios").hidden=demo||puo()||!ios();$("nton").disabled=$("ntoff").disabled=ntFa||!(demo||broker);$("ntm").textContent=ntDetto;$("ntm").hidden=!ntDetto;
+  const t=[a?T("App presente sulla console, versione {0}.",a.version||"?"):T("L'app non è ancora stata aperta su questa console.")];
+  if(!demo&&!puo()){if(!ios())t.push(T("Questo browser non supporta le notifiche."))}
+  else t.push(qui?T("Notifiche attive su questo dispositivo."):T("Notifiche spente su questo dispositivo."));
+  if(l.length&&!pronta)t.push(T("Per completare, apri una volta «Ask for Time» sulla console con questo pannello aperto: arriverà una notifica di conferma."));
+  if(pronta&&esi&&!/^2/.test(esi))t.push(T("L'ultima notifica non è partita (codice {0}).",esi));
+  if(l.length>(qui?1:0))t.push(T("Altri dispositivi con le notifiche: {0}.",l.length-(qui?1:0)));
+  $("nts").textContent=t.join(" ")}
+const detto=x=>{ntDetto=x;render()};
+function show(){$("login").hidden=true;$("app").hidden=false;tab("oggi");render()}
+function leave(){tolta=inCorso=null;ntDetto="";mio=null;chiuse="";if(cl){cl.removeAllListeners();cl.on("error",()=>{});cl.end(true)}cl=null;demo=false;cons={};cur=null;cmds=[];dirty=bedDirty=lvlDirty=false;$("login").hidden=false;$("app").hidden=true;$("name").textContent="Parental Control"}
+// Timer dichiarato spento: succede quando la sveglia resta sullo schermo dopo aver ridato tempo con la nanna impostata (anche se non e' ancora l'ora:
+// la console non fa ripartire il timer; provato il 29/12/2026, con homebrew e giochi), mentre la console va in standby, e per qualche secondo dopo
+// ogni limite rimesso anche quando va tutto bene. E' la sveglia se dura: 40 secondi dopo un comando eseguito, 90 senza comandi.
+const fermo=s=>s?.timer?.enabled===false&&!s.timer.console_locked&&!s.controls?.temp_unlocked&&s.controls?.enabled!==false;
+const UK=KEY+"-ultimo";let ult={};try{ult=JSON.parse(localStorage.getItem(UK))||{}}catch(e){}
+function segna(id,c){const s=c.state,t=s?.timer;if(!t)return;
+  if(!fermo(s)){c.f=0;if(t.enabled&&t.remaining_min!=null&&!t.limit_reached){ult[id]={d:s.local_date,l:t.limit_today_min,r:t.remaining_min,u:t.used_min};if(!demo)try{localStorage.setItem(UK,JSON.stringify(ult))}catch(e){}}}
+  else if(!c.f){c.f=Date.now();setTimeout(render,91000)}}
+const daQuando=(id,c)=>{const u=Math.max(0,...cmds.filter(q=>q.id===id&&q.k==="ok"&&q.fin>=c.f-60000&&/^(limit|max_|add_bonus|profile|console_lock)/.test(q.e)).map(q=>q.fin));return u?Math.max(u,c.f)+40000:c.f+90000};
+const sveglia=(id,c)=>!!c.on&&fermo(c.state)&&!c.state.timer.blocked_by&&c.state.timer.limit_today_min>0&&!!c.f&&Date.now()>=daQuando(id,c);
+// Sblocco a distanza: si toglie la nanna, si aspetta che il timer riparta, si rimette uguale. L'impegno a rimetterla resta salvato sul dispositivo
+// finche' la console non la conferma, cosi' una pagina chiusa a meta' la rimette alla riapertura.
+const NK=KEY+"-nanna";let nan={},esito=null;try{nan=JSON.parse(localStorage.getItem(NK))||{}}catch(e){}
+for(const i in nan)if(!(Date.now()-nan[i].t<432e5))delete nan[i];
+const saveNan=()=>{try{localStorage.setItem(NK,JSON.stringify(nan))}catch(e){}};
+const hh=x=>(x||"").slice(0,5),minuti=x=>+x.slice(0,2)*60+ +x.slice(3,5);
+const sbloccabile=c=>{const b=c.state.timer.bedtime,d=new Date(),m=d.getHours()*60+d.getMinutes();return !!(b?.enabled&&b.start&&b.end)&&m>=minuti(b.end)&&m<minuti(b.start)-5};
+function rimetti(id){const r=nan[id];r.f=2;r.u=Date.now();r.n=(r.n||0)+1;saveNan();order("bedtime_enabled","ON",id,true);order("bedtime_alarm",r.a,id,true);order("bedtime_end_time",r.b,id,true)}
+function sblocca(id){const b=cons[id].state.timer.bedtime;esito=null;bedDirty=false;nan[id]={a:hh(b.start),b:hh(b.end),t:Date.now(),f:1};saveNan();order("bedtime_enabled","OFF",id,true)}
+// Comandi che ridanno tempo mentre la sveglia e' (o puo' essere) sullo schermo: con la nanna impostata lo sblocco parte da solo.
+const ridaTempo=(e,v)=>/^(limit|max_|add_bonus|profile$)/.test(e)||e==="console_lock"&&v==="OFF";
+let auto=true;try{auto=localStorage.getItem(KEY+"-auto")!=="no"}catch(e){}
+const daSbloccare=id=>{const c=cons[id],t=c?.state?.timer;return auto&&!demo&&broker&&!!t&&!!c.on&&!nan[id]&&!t.blocked_by?.includes("bed")&&!c.state.controls?.temp_unlocked&&(t.limit_reached||t.limit_today_min===0||t.console_locked||fermo(c.state))&&sbloccabile(c)};
+function avanza(id){
+  const r=nan[id],c=cons[id],t=c?.state?.timer;if(!r||!t||!broker||!cl)return;const ora=Date.now(),b=t.bedtime||{};
+  if(r.f===1){
+    const no=cmds.find(q=>q.id===id&&q.e==="bedtime_enabled"&&+q.t>=r.t-1000);
+    if(no?.k==="no"){esito={id,t:ora,x:["La console ha rifiutato il comando: la nanna non è cambiata. Sulla console scegli «Modalità riposo» e riaccendila."]};delete nan[id];saveNan();return render()}
+    const tolta=b.enabled===false;
+    const nuovo=c.rx>=r.t+5000,finito=t.limit_reached||t.console_locked||t.limit_today_min===0;
+    if(tolta&&nuovo&&finito&&ora-r.t>12000){r.zitto=true;return rimetti(id)}
+    if(tolta&&nuovo&&t.enabled===true){r.ok=true;return rimetti(id)}
+    if(!c.on||ora-r.t>75000)return rimetti(id);
+    if(tolta&&(r.k||0)<4&&ora-(r.v||r.t)>5000){r.v=ora;r.k=(r.k||0)+1;cl.publish(`${P}/${id}/playguard/sync_now/set`,JSON.stringify({schema:1,ts:Math.floor(ora/1000),value:"PRESS"}),{qos:1,retain:false})}
+  }else if(ora-r.u>4000&&b.enabled&&hh(b.start)===r.a&&hh(b.end)===r.b){
+    if(!r.ok&&!r.zitto&&!t.enabled)esito={id,t:ora,x:["La nanna è di nuovo alle {0}, ma il timer è ancora fermo. Se sulla console è rimasta la sveglia, scegli «Modalità riposo» e riaccendila.",r.a]};
+    delete nan[id];saveNan();c.f=ora;render();
+  }else if(c.on&&ora-r.u>30000){if(r.n<6)rimetti(id);else{esito={id,t:ora+6e5,x:["Attenzione: la console non conferma la nanna delle {0}. Controllala in Limiti e salvala di nuovo.",r.a]};delete nan[id];saveNan();render()}}
+}
+let svp=false;setInterval(()=>{if($("app").hidden||demo)return;for(const i in nan)avanza(i);const c=cons[cur],v=!!c?.state?.timer&&sveglia(cur,c);if(v!==svp||esito&&Date.now()-esito.t>60000){if(esito&&Date.now()-esito.t>60000)esito=null;render()}},1000);
+const letto=(id,c)=>{const s=c?.state,t=s?.timer,u=ult[id];return t&&fermo(s)&&!sveglia(id,c)&&u&&u.d===s.local_date&&u.l===t.limit_today_min?{...t,enabled:true,remaining_min:u.r,used_min:u.u}:t};
+function render(){
+  if($("app").hidden)return;const c=cons[cur],s=c?.state,rn=nan[cur],t0=letto(cur,c),t=t0&&rn?{...t0,bedtime:{...t0.bedtime,enabled:true,start:rn.a,end:rn.b}}:t0,has=!!t,sv=has&&sveglia(cur,c),fe=has&&t.enabled===false&&fermo(s);
+  const ids=vive();$("pickw").hidden=ids.length<2;
+  $("pick").replaceChildren(...ids.map(i=>{const o=el("option","",nome(i)||i);o.value=i;o.selected=i===cur;return o}));
+  $("lngw").hidden=!!cur||demo;$("name").textContent=nome(cur)||"Parental Control";
+  const n=[];
+  if(!has)n.push(broker?Date.now()-dal>3000?T("Sei collegato al broker, ma non arrivano dati da nessuna console. Controlla che in PlayGuard › Connessioni lo stato sia «Connesso», e che questo prefisso sia lo stesso impostato sulla console e nel token."):T("Collegamento in corso…"):T("Collegamento in corso…"));
+  else{
+    if(!demo&&!broker)n.push(T("Collegamento perso. Riprovo da solo: i dati qui sotto possono essere vecchi."));
+    if(s.link?.policy==="ask")n.push(T("I comandi aspettano una conferma sulla console. In PlayGuard imposta «Comandi ricevuti» su «Eseguili subito»."));
+    if(s.link?.policy==="off")n.push(T("PlayGuard rifiuta i comandi: cambia «Comandi ricevuti»."));
+    if(s.link?.remote_timer_writes===false)n.push(T("In PlayGuard attiva «I comandi possono cambiare il tempo di gioco» per cambiare i tempi."));
+  }
+  $("app").classList.toggle("no",!has);$("vuoto").hidden=has;$("pref2w").hidden=$("riprova").hidden=!broker||Date.now()-dal<=3000;
+  $("notes").replaceChildren(...n.map(x=>el("div","note",x)));
+  document.querySelectorAll("#app button:not(#saveDays):not(#saveLvl):not(#out):not(#riprova):not(#esci2):not([data-t]),#app input:not(#pref2),#days select,#lvl").forEach(b=>b.disabled=!has);
+  const es=esito?.id===cur&&!rn?T(...esito.x):"",sb=has&&sv&&!rn&&!es&&broker&&sbloccabile(c);svp=sv;$("sveg").hidden=!has||!(rn||es||sv);$("svegb").hidden=!sb;
+  $("svegt").textContent=rn?(rn.f===1?T("Sblocco in corso, meno di un minuto: tieni aperta questa pagina."):(c?.on?T("Sblocco in corso: rimetto la nanna alle {0}…",rn.a):T("Sblocco in corso: rimetto la nanna alle {0} (la console la riceverà appena si collega).",rn.a))):es||(sb?T("Il tempo non ha ripreso a contare. Se sulla console è rimasta la sveglia, puoi chiuderla da qui: tolgo la nanna per qualche secondo e la rimetto agli stessi orari."):T("Il timer di gioco è fermo. Se sulla console è rimasta la schermata con la sveglia, scegli «Modalità riposo» e riaccendila: si torna a giocare con il tempo rimasto."));
+  if(!has){$("seen").hidden=$("rmw").hidden=$("susp").hidden=true;$("sum").replaceChildren();$("pcs").textContent="";$("pc").textContent=T("Sospendi il controllo parentale");$("saveLvl").disabled=true;for(const i of ["prof","sys","hc","hax","hd","hl"])$(i).replaceChildren();for(const i of ["profp","syst","havg","htot","hper"])$(i).textContent="";hsig="";$("under").hidden=true;for(const i of ["left","sub","now","conn"])$(i).textContent="";$("barw").hidden=true;$("block").textContent=T("Blocca tutti i giochi");$("days").replaceChildren();$("act").textContent="";$("saveDays").disabled=true;return logs()}
+  $("rmw").hidden=demo||!broker||!!c.on||busy;const lim=t.limit_today_min,free=lim==null||lim>=1440;
+  $("conn").textContent=(demo?T("Demo")+" · ":"")+(c.on||demo?T("Console collegata"):T("Console spenta o in standby")+(c.system?.power?.battery_pct<=20&&!c.system.power.charging?" · "+T("ultima batteria letta {0}%",c.system.power.battery_pct):""))+(s.ts&&(c.on||demo)?" · "+T("dati delle {0}",orario(new Date(s.ts*1000))):"");
+  contact();
+  $("left").textContent=t.console_locked?T("Bloccata"):t.blocked_by==="bedtime"?T("Ora della nanna"):free?T("Senza limite"):t.limit_reached||(fe&&lim===0)?T("Tempo finito"):fe?(c.on?T("Timer fermo"):T("In standby")):t.remaining_min==null&&s.controls?.temp_unlocked?T("Sospeso"):hm(t.remaining_min);
+  $("sub").textContent=free?T("Giocati {0} oggi",hm(t.used_min??s.activity_today?.used_min)):t.bedtime?.enabled&&t.remaining_min+(t.used_min||0)<lim-2?T("rimasti prima della nanna ({0}) · giocati {1} su {2}",(t.bedtime.start||"").slice(0,5),hm(t.used_min),hm(lim)):T("rimasti oggi · giocati {0} su {1}",hm(t.used_min),hm(lim));
+  if(!free&&t.remaining_min==null&&(fe||s.controls?.temp_unlocked))$("sub").textContent=T("Limite di oggi: {0}",hm(lim));else if(!free&&(t.console_locked||t.blocked_by||t.limit_reached))$("sub").textContent=T("Giocati {0} su {1}",hm(t.used_min),hm(lim));
+  $("barw").hidden=free||!lim;$("bar").style.width=lim?Math.min(100,100*(t.used_min||0)/lim)+"%":"0";
+  const np=s.activity_today?.now_playing;const dv=c.on||demo?s.activity_today?.now:null;$("now").textContent=!(c.on||demo)?"":np&&dv!=="suspended"?T("In uso: {0}",np.name||T("titolo sconosciuto")):dv==="home"?T("Nel menu HOME, nessun gioco aperto"):dv==="playguard"?T("In PlayGuard"):dv==="suspended"?T("Nel menu HOME, con un'app aperta sotto"):"";
+  $("under").hidden=!["home","suspended"].includes(dv)||t.enabled===false||free||!!t.console_locked||!!t.limit_reached||!!s.controls?.temp_unlocked;$("under").textContent=T("Il tempo scende anche nel menu HOME, finché la console è accesa. Se nessuno gioca, mettila in standby.");
+  document.querySelectorAll("[data-x]").forEach(b=>b.disabled=free||!!t.console_locked||(+b.dataset.x<5&&!(demo||broker&&c.on)));
+  const cut=!free&&lim>0&&!t.console_locked&&(demo||broker&&!!c.on);document.querySelectorAll("[data-m],#cless").forEach(b=>b.disabled=!cut);$("cadd").disabled=free||!!t.console_locked;
+  $("mhint").textContent=free?T("Per aggiungere o togliere tempo, imposta prima un limite per oggi."):t.console_locked?"":!demo&&!c.on?T("Togliere tempo, o aggiungere meno di 5 minuti, è possibile solo quando la console è collegata."):"";
+  const w=low[cur],lo=w&&w.was!==w.low&&t.limits?.[w.d]===w.low&&!t.console_locked;$("rest").hidden=!lo;if(lo){const L=w.was>=1440?T("senza limite"):hm(w.was);$("restt").textContent=w.stop?T("Hai premuto «Stop per oggi». Prima il limite di {0} era: {1}.",giorno(w.d),L):T("Il limite di {0} è passato da {1} a {2} e resta così anche le prossime settimane.",giorno(w.d),hm(w.was),hm(w.low));$("restb").textContent=w.stop?(w.was>=1440?T("Annulla lo stop e togli il limite"):T("Annulla lo stop e riporta a {0}",L)):T("Riporta a {0}",L)}
+  $("stop").disabled=!!t.console_locked||lim===0;$("block").textContent=t.console_locked?T("Sblocca i giochi"):T("Blocca tutti i giochi");
+  if(!dirty)days(t,s.weekday);$("saveDays").disabled=!dirty||!!t.console_locked;
+  if(!bedDirty){$("bed").checked=!!t.bedtime?.enabled;const x=(t.bedtime?.start||"").slice(0,5),y=(t.bedtime?.end||"").slice(0,5);$("bs").value=x>="16:00"&&x<="23:59"?x:"21:00";$("be").value=y>="05:00"&&y<="09:00"?y:"06:00"}
+  $("saveBed").disabled=!bedDirty;if(rn)for(const i of ["bed","bs","be","saveBed","out"])$(i).disabled=true;else $("out").disabled=false;
+  const k=s.controls||{},lv=k.level==="unrestricted"?"none":k.level,off=k.enabled===false,su=!!k.temp_unlocked;$("susp").hidden=!su;
+  $("pcs").textContent=off?T("Sulla console il controllo parentale non è attivo."):su?T("Adesso è sospeso: limiti di tempo e blocchi non valgono."):T("Attivo. Se lo sospendi, limiti di tempo e blocchi non valgono finché non lo riattivi o la console non viene riavviata.")+(demo||broker&&c.on?"":" "+T("Per sospenderlo la console deve essere collegata."));
+  $("pc").textContent=su?T("Riattiva il controllo parentale"):T("Sospendi il controllo parentale");$("pc").className="full "+(su?"p":"d");$("pc").disabled=off||(!su&&!(demo||broker&&c.on));
+  if(!lvlDirty)$("lvl").value=LV[lv]?lv:"";$("lvl").disabled=off;$("saveLvl").disabled=!lvlDirty||off;
+  $("sum").replaceChildren(...[...(s.profiles?.length?[[T("Profilo"),t.profile||T("Nessuno"),"limiti"]]:[]),[T("Limite di oggi"),t.console_locked?T("Bloccata"):free?T("Senza limite"):lim?hm(lim):T("Non si gioca"),"limiti"],[T("Ora della nanna"),t.bedtime?.enabled?(t.bedtime.start||"").slice(0,5)+" – "+(t.bedtime.end||"").slice(0,5):T("Spenta"),"limiti"],[T("Controllo parentale"),off?T("Non attivo"):su?T("Sospeso"):k.enabled==null&&k.temp_unlocked==null?T("Non disponibile"):T("Attivo"),"avanzate",off||su],[T("Filtro per età"),LV[lv]?T(LV[lv]):T("Non disponibile"),"avanzate"]].map(([x,y,w,z])=>{const b=el("button");b.append(el("span","",x),el("b",z?"off":"",y));b.onclick=()=>tab(w);return b}));
+  const a=c.activity,nm=c.names?.games||{},r=(a?.per_app||[]).slice().sort((x,y)=>y.min-x.min).map(x=>[nm[x.app_id]||T("Gioco {0}",x.app_id),x.min]);
+  if(a?.homebrew_min)r.push([T("Emulatori e altri homebrew"),a.homebrew_min]);
+  $("act").replaceChildren(...(r.length&&a.local_date===s.local_date?r.map(([x,y])=>{const d=el("div","list");d.append(el("span","",x),el("span","",hm(y)));return d}):[el("p","mute",T("Ancora niente."))]));
+  if(nmDi!==cur){if(nmDi)nomeSalvato("");nmDi=null;$("nm").value=sopr(cur)}$("nm").placeholder=bare(cur);$("nmb").disabled=!(demo||broker)||nmDi!==cur;
+  disRichiesta();disNotifiche();chiudiNotifiche();profiles(s,t);sysinfo(c);history(c,s);logs();
+}
+function profiles(s,t){
+  const l=s.profiles||[],x=t.extended_today_min||0;$("profp").textContent=!l.length?T("Non ci sono ancora profili. Sulla console apri PlayGuard, entra nei Profili del tempo di gioco e salva i limiti attuali con un nome, per esempio «Scuola». Poi li troverai qui."):t.console_locked?T("Per cambiare profilo, prima sblocca i giochi."):t.profile?T("Scegline uno per cambiare i limiti di tutta la settimana."):x?T("Oggi c'è tempo extra ({0}), quindi nessun profilo risulta «In uso». Domani, tolto il tempo extra, tornerà a comparire.",hm(x)):T("I limiti attuali non corrispondono a nessun profilo.");
+  $("prof").replaceChildren(...l.map(n=>{const on=n===t.profile,b=el("button");b.append(el("span","",n));if(on)b.append(el("small","",T("In uso")));b.setAttribute("aria-pressed",on);b.disabled=!!t.console_locked;
+    b.onclick=()=>{if(on||!confirm(T("Applicare il profilo «{0}»? I limiti di tutti i giorni verranno sostituiti.",n)+" "+(x?T("Vale anche per oggi: il tempo extra di {0} andrà perso e, se il limite è già superato, il gioco si fermerà.",hm(x)):T("Se oggi il nuovo limite è già superato, il gioco si fermerà."))))return;if(demo||broker){delete low[cur];saveLow();dirty=false}order("profile",n)};return b}));
+}
+const row=(x,y)=>{const d=el("div","list");d.append(el("span","",x),el("span","",y));return d};
+function sysinfo(c){
+  const y=c.system,p=y?.power||{},d=y?.storage?.sd,g=m=>(m/1024).toLocaleString(LOC,{maximumFractionDigits:1})+" GB",o=[];
+  if(p.battery_pct!=null)o.push([T("Batteria"),p.battery_pct+"%"+(p.charging?" · "+T("in carica"):p.battery_pct<=20?" · "+T("quasi scarica"):"")]);
+  if(p.charging!=null)o.push([T("Alimentatore"),p.charging?T("Collegato"):p.charger==="low_power"||p.charger==="not_supported"?T("Collegato, ma non carica"):T("Scollegato")]);
+  if(p.docked!=null)o.push([T("Uso"),p.docked?T("Nella base (TV)"):T("Portatile")]);
+  if(d?.free_mb!=null)o.push([T("Spazio libero SD"),d.total_mb?T("{0} su {1}",g(d.free_mb),g(d.total_mb)):g(d.free_mb)]);
+  const w=y?.ts?new Date(y.ts*1000):null;$("syst").textContent=!o.length?T("La console non ha ancora inviato questi dati. Se non arrivano, in PlayGuard controlla Accesso remoto › Dati pubblicati."):w?w.toDateString()===new Date().toDateString()?T("Letto oggi alle {0}",orario(w)):T("Letto il {0} alle {1}",data(w),orario(w)):"";
+  $("sys").replaceChildren(...o.map(([a,b])=>row(a,b)));
+}
+function contact(){
+  const c=cons[cur],b=$("seen");if(!c?.state||demo||c.on||!broker){b.hidden=true;return}
+  const now=Date.now(),v=[c.lost,...[c.state,c.system,c.activity,c["event"]].map(x=>x?.ts*1000)].filter(x=>x>0&&x<now+6e4);if(!v.length){b.hidden=true;return}
+  const l=Math.min(now,Math.max(...v)),m=Math.floor((now-l)/6e4),d=new Date(l),g=c.state.activity_today?.now_playing;
+  b.textContent=T("Ultimo contatto: {0}.",m<1?T("meno di un minuto fa"):m<1440?T("{0} fa",hm(m)):T("{0} alle {1}",data(d),orario(d)))+(g&&m<1440?" "+T("Era in uso {0}: se sta ancora giocando, la console potrebbe essere in modalità aereo o senza Wi-Fi.",g.name||T("un gioco")):"");
+  b.hidden=false;
+}
+setInterval(()=>{if(!$("app").hidden)contact()},20000);
+let hsel=null,hsig="";
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function histData(c){
+  const m={},w=c.week,add=a=>{if(!a?.local_date)return;const g=(a.per_app||[]).map(x=>[x.app_id,x.min||0]),h=a.homebrew_min||0;m[a.local_date]={g,h,tot:a.total_min??g.reduce((n,x)=>n+x[1],h)}};
+  (w?.days||[]).forEach((d,i)=>{const g=(w.games||[]).map(x=>[x.app_id,x.min?.[i]||0]),h=w.homebrew_min?.[i]||0;m[d]={g,h,tot:g.reduce((n,x)=>n+x[1],h)}});
+  add(c.activity);for(const k in c)if(k.startsWith("activity/")&&c[k])add(c[k]);return m;
+}
+function history(c){
+  const m=histData(c),nm=c.names?.games||{},L=[];for(let i=13;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);L.push([iso(d),d])}
+  const sig=JSON.stringify([cur,L[13][0],m,nm,hsel]);if(sig===hsig)return;hsig=sig;
+  const seen=L.slice(-7).map(x=>m[x[0]]).filter(Boolean),tot=seen.reduce((n,x)=>n+x.tot,0);
+  $("htot").textContent=seen.length?hm(tot):"–";$("havg").textContent=seen.length?hm(Math.round(tot/seen.length)):"–";
+  $("hper").textContent=seen.length?(seen.length<7?T("Ultimi 7 giorni, oggi compreso (giorni con dati: {0})",seen.length):T("Ultimi 7 giorni, oggi compreso")):T("Non ci sono ancora dati. Arrivano dalla console nei prossimi giorni.");
+  const max=Math.max(0,...L.map(x=>m[x[0]]?.tot||0)),top=max<=60?60:Math.ceil(max/120)*120,H=150;
+  $("hax").replaceChildren(...[top,top/2,0].map(v=>{const e=el("span","",v<60?(v?v+" m":"0"):v/60+" h");e.style.top=H*(1-v/top)+"px";return e}));
+  const name=d=>{const x=d.toLocaleDateString(LOC,{weekday:"long",day:"numeric",month:"long"});return x[0].toLocaleUpperCase(LOC)+x.slice(1)},val=x=>x?hm(x.tot):T("nessun dato");
+  if(!L.some(x=>x[0]===hsel))hsel=null;const sel=hsel||L[13][0];
+  $("hc").replaceChildren(...[top,top/2,0].map(v=>{const e=el("i");e.style.top=H*(1-v/top)+"px";return e}),...L.map(([k,d])=>{const x=m[k],b=el("button");b.setAttribute("aria-label",name(d)+": "+val(x));b.title=name(d)+": "+val(x);b.setAttribute("aria-pressed",k===sel);b.dataset.d=k;
+    if(x?.tot){const i=el("i");i.style.height=Math.max(3,H*x.tot/top)+"px";b.append(i)}b.append(el("span","",x?d.getDate():"–"));
+    b.onclick=()=>{hsel=k;history(cons[cur]);$("hc").querySelector(`[data-d="${k}"]`)?.focus({preventScroll:true})};return b}));
+  const x=m[sel],q=(x?.g||[]).filter(y=>y[1]).sort((a,b)=>b[1]-a[1]).map(([a,b])=>row(nm[a]||T("Gioco {0}",a),hm(b)));if(x?.h)q.push(row(T("Emulatori e altri homebrew"),hm(x.h)));
+  $("hd").replaceChildren(el("h3","",name(L.find(y=>y[0]===sel)[1])+": "+val(x)),...(q.length?q:[el("p","mute",!x?T("La console non ha inviato dati per questo giorno."):x.tot?T("Dettaglio non disponibile."):T("Non ha giocato."))]));
+  $("hl").replaceChildren(...L.slice().reverse().map(([k,d])=>row(name(d),val(m[k]))));
+}
+const LV={none:"Nessun filtro",teen:"Adolescente",child:"Bambino",young_child:"Bambino piccolo",custom:"Personalizzato"};
+function tab(n){for(const b of document.querySelectorAll("[data-t]")){const on=b.dataset.t===n;on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");$("t-"+b.dataset.t).hidden=!on}scrollTo(0,0)}
+function days(t,wd){
+  $("days").replaceChildren(...[1,2,3,4,5,6,0].map(i=>{const k=D[i],v=t.limits?.[k]??1440,r=el("label","day"+(i===wd?" today":"")),q=el("select");r.style.color="var(--ink)";q.dataset.k=k;
+    const o=[0,15,30,45,60,75,90,105,120,150,180,210,240,300,360,480,1440];if(!o.includes(v)){o.push(v);o.sort((a,b)=>a-b)}
+    for(const m of o){const p=el("option","",m===1440?T("Senza limite"):m===0?T("Non si gioca"):hm(m));p.value=m;p.selected=m===v;q.append(p)}
+    r.append(el("span","",Giorno(k)+(i===wd?" "+T("(oggi)"):"")),q);return r}));
+}
+const stato=q=>Array.isArray(q.s)?T(q.s[0],T(q.s[1])):T(q.s);
+function logs(){const u=cmds.find(q=>!q.auto);$("last").textContent=u?T("Ultimo comando: {0}, {1}",lbl(u.e),stato(u)):"";document.querySelectorAll("[data-st]").forEach(p=>{const q=cmds.find(x=>!x.auto&&x.id===cur&&new RegExp(p.dataset.st).test(x.e));p.textContent=q?orario(q.t)+" · "+lbl(q.e)+": "+stato(q):""});if(!cmds.length)$("log").replaceChildren(el("p","mute",T("Nessun comando inviato.")));else $("log").replaceChildren(...cmds.map(q=>el("div","",orario(q.t)+" · "+lbl(q.e)+(q.auto?" "+T("(automatico)"):"")+": "+stato(q))))}
+function fake(e,v,q){const t=cons[cur].state.timer,d=D[cons[cur].state.weekday];
+  if(/^add_bonus/.test(e)){const z=e==="add_bonus_time"?+v:+e.split("_").pop();t.limit_today_min+=z;t.extended_today_min=(t.extended_today_min||0)+z;t.limits[d]=t.limit_today_min}
+  if(e==="max_screentime_today")t.limits[d]=t.limit_today_min=+v;if(/^limit_[a-z]{3}$/.test(e)){t.limits[e.slice(6)]=+v;t.limit_today_min=t.limits[d]}
+  const k=cons[cur].state.controls;if(e==="parental_controls")k.temp_unlocked=v==="UNLOCK";if(e==="restriction_level")k.level=v;
+  if(e==="profile"){({[T("Scuola")]:[120,60,60,60,60,90,120],[T("Vacanze")]:[180,120,120,120,120,150,180]})[v].forEach((x,i)=>t.limits[D[i]]=x);t.limit_today_min=t.limits[d];t.profile=v;t.extended_today_min=0}else if(/^(limit|max_|add_bonus|stop_)/.test(e))t.profile=null;
+  if(e==="stop_today")t.limits[d]=t.limit_today_min=0;if(e==="console_lock")t.console_locked=v==="ON";
+  if(e==="limits_week"){v.split(",").forEach((x,i)=>t.limits[D[i]]=+x);t.limit_today_min=t.limits[d]}
+  if(e==="bedtime_enabled")t.bedtime.enabled=v==="ON";if(e==="bedtime_alarm")t.bedtime.start=v;if(e==="bedtime_end_time")t.bedtime.end=v;
+  t.remaining_min=Math.max(0,t.limit_today_min-t.used_min);t.limit_reached=t.remaining_min===0;q.done=true;q.k="ok";q.s="eseguito";setTimeout(()=>q.poi?.(true));render()}
+$("login").onsubmit=e=>{e.preventDefault();if(cl){const x=cl;cl=null;x.removeAllListeners();x.on("error",()=>{});x.end(true)}
+  connect({host:$("host").value.trim().replace(/^\w+:\/\//,"").replace(/[:/].*$/,""),port:+$("port").value||443,user:$("user").value.trim(),pref:$("pref").value.trim().replace(/^\/+|\/+$/g,"")||"boreale",pass:$("pass").value,keep:$("keep").checked})};
+$("demo").onclick=()=>{demo=true;const w=new Date().getDay(),l={sun:180,mon:90,tue:90,wed:90,thu:90,fri:120,sat:180};l[D[w]]=90;const ts=Math.floor(Date.now()/1000),td=iso(new Date()),past={};
+  [75,90,0,45,110,150,null,80,60,95,120,170,85].forEach((v,i)=>{if(v==null)return;const x=new Date();x.setHours(12);x.setDate(x.getDate()-13+i);const h=Math.round(v*.4/5)*5;past["activity/"+iso(x)]={local_date:iso(x),per_app:v?[{app_id:"DEMO1",min:v-h}]:[],homebrew_min:h,total_min:v}});
+  cur="da0c3e11";cons={[cur]:{on:true,state:{ts,local_date:td,weekday:w,console:{name:T("Switch (emuMMC)"),emummc:true},controls:{enabled:true,temp_unlocked:false,level:"child"},timer:{enabled:true,limits:l,limit_today_min:90,remaining_min:38,used_min:52,bedtime:{enabled:true,start:"21:30:00",end:"07:00:00"},console_locked:false,profile:null},profiles:[T("Scuola"),T("Vacanze")],activity_today:{now_playing:{name:T("Gioco di esempio")}},link:{policy:"auto",remote_timer_writes:true}},activity:{local_date:td,per_app:[],homebrew_min:52},...past,names:{games:{DEMO1:T("Gioco di esempio")}},"asktime/request":{schema:1,id:"de300001",minutes:30,at:ts-60},"asktime/app":{version:"0.4.0"},system:{ts,power:{battery_pct:64,charging:false,charger:"none",docked:false},storage:{sd:{free_mb:21344,total_mb:121800}}}}};show()};
+async function removeConsole(id){
+  const c=cl,all=P+"/"+id+"/#",seen=new Set(),pr=(t)=>new Promise((ok,no)=>c.publish(t,"",{qos:1,retain:true},e=>e?no(e):ok()));
+  const on=(t,p,k)=>{if(k.retain&&p.length&&t.startsWith(P+"/"+id+"/"))seen.add(t)};
+  busy=true;render();c.on("message",on);
+  try{
+    await new Promise((ok,no)=>c.subscribe(all,{qos:1},(e,g)=>e||(g||[]).some(x=>x.qos>2)?no(e||Error("sub")):ok()));
+    let n=-1;for(let i=0;i<20&&n!==seen.size;i++){n=seen.size;await new Promise(k=>setTimeout(k,1500))}
+    if(cons[id]?.on)throw Error("online");
+    for(const t of seen)await pr(t);
+    await pr("homeassistant/device/boreale_"+id+"/config").catch(()=>{});
+    delete cons[id];if(cur===id)cur=null;dirty=bedDirty=false;
+    const a=vive();cur=a.find(i=>cons[i].state.console?.emummc)||a[0]||null;err("");
+  }catch(e){err(e.message==="online"?T("La console si è ricollegata: non l'ho rimossa."):T("Rimozione non riuscita. Riprova."))}
+  finally{c.removeListener("message",on);c.unsubscribe(all);busy=false;render()}
+}
+$("rm").onclick=()=>{const id=cur,n=nome(id)||id;if(id&&!cons[id].on&&confirm(T("Rimuovere «{0}» dall'elenco?",n)))removeConsole(id)};
+$("out").onclick=$("esci2").onclick=async()=>{if(voluta())await Promise.race([togliPush(),new Promise(k=>setTimeout(k,3000))]);store.set(null);leave();err("")};
+$("nton").onclick=async()=>{if(ntFa)return;if(demo){mio="https://demo";cons[cur]["panel/push"]={devs:[{e:mio}]};return detto("")}
+  ntFa=true;detto(T("Un momento…"));let m="";try{
+    if(await Notification.requestPermission()!=="granted")m=T("Il permesso per le notifiche è negato. Attivalo nelle impostazioni del browser per questo sito, poi riprova.");
+    else{await iscrivi();segnaPush(true)}
+  }catch(e){m=T("Attivazione non riuscita. Riprova.")}ntFa=false;detto(m)};
+$("ntoff").onclick=async()=>{if(ntFa||!confirm(T("Disattivare le notifiche su questo dispositivo?")))return;ntFa=true;render();await togliPush();ntFa=false;detto("")};
+let nmDi=null;const nomeSalvato=x=>{$("nms").textContent=x;$("nms").hidden=!x};
+$("nm").oninput=()=>{nmDi=cur;nomeSalvato("");$("nmb").disabled=!(demo||broker)};
+$("nmb").onclick=()=>{const id=cur,n=$("nm").value.trim().slice(0,40),v=n?{schema:1,name:n}:null,fine=e=>{if(!e){cons[id]["panel/name"]=v;if(nmDi===id)nmDi=null;const pp=cons[id]["panel/push"];if(pp?.devs?.length&&!demo)salvaPush(id,pp)}render();nomeSalvato(e?T("Nome non salvato. Riprova."):n?T("Nome salvato."):T("Nome tolto: si vede di nuovo quello della console."))};
+  if(!id)return;if(demo)return fine();if(!broker)return fine(true);$("nmb").disabled=true;cl.publish(`${P}/${id}/panel/name`,v?JSON.stringify(v):"",{qos:1,retain:true},fine)};
+$("riprova").onclick=()=>{const c={...conn,pref:$("pref2").value.trim().replace(/^\/+|\/+$/g,"")||"boreale"};leave();$("pref").value=c.pref;connect(c)};
+$("pick").onchange=e=>{ntDetto="";cur=e.target.value;dirty=bedDirty=lvlDirty=false;render()};
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>more(+b.dataset.x));
+const custom=()=>{const i=$("cm"),v=Number(i.value);if(!i.value||!Number.isInteger(v)||v<1||v>180){err(T("Scrivi un numero intero di minuti, da 1 a 180."));return null}err("");return v};
+function shift(m){
+  const c=cons[cur],s=c.state,t=s.timer,d=D[s.weekday],now=t.limit_today_min,v=Math.min(1439,Math.max(0,now+m));
+  if(!demo&&(!broker||!c.on)){err(T("La console non è collegata: tempo non modificato."));return false}
+  if(m<0&&v<=(t.used_min||0)&&!confirm(T("Oggi ha già giocato {0}: il gioco si bloccherà subito. Continuare?",hm(t.used_min||0))))return false;
+  const w=low[cur],same=w&&w.d===d&&(w.low===now||w.date===s.local_date);low[cur]={d,date:s.local_date,was:same?w.was:Math.max(0,now-(t.extended_today_min||0)),low:v};
+  saveLow();order("max_screentime_today",v);return true;
+}
+const less=m=>shift(-m),more=m=>{if(m<5)return shift(m);order([15,30,60].includes(m)?"add_bonus_time_"+m:"add_bonus_time",[15,30,60].includes(m)?"PRESS":m);return true};
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>less(+b.dataset.m));
+$("cadd").onclick=()=>{const v=custom();if(v!=null&&more(v))$("cm").value=""};
+$("cless").onclick=()=>{const v=custom();if(v!=null&&less(v))$("cm").value=""};
+$("restb").onclick=()=>{const w=low[cur];if(!w)return;order("limit_"+w.d,w.was)};
+$("stop").onclick=()=>{if(!confirm(T("Fermare il gioco per oggi?")))return;
+  if(demo||broker){const s=cons[cur].state,t=s.timer,d=D[s.weekday],now=t.limit_today_min??1440,w=low[cur],same=w&&w.d===d&&(w.low===now||w.date===s.local_date);
+    low[cur]={d,date:s.local_date,was:same?w.was:now>=1440?1440:Math.max(0,now-(t.extended_today_min||0)),low:0,stop:true};saveLow()}
+  order("stop_today","PRESS")};
+$("block").onclick=()=>{const l=cons[cur].state.timer.console_locked;if(l||confirm(T("Bloccare tutti i giochi finché non li sblocchi?")))order("console_lock",l?"OFF":"ON")};
+$("days").onchange=()=>{dirty=true;$("saveDays").disabled=!!cons[cur].state.timer.console_locked};
+$("saveDays").onclick=()=>{if(!demo&&!broker)return order("limits_week","");const m={};document.querySelectorAll("#days select").forEach(q=>m[q.dataset.k]=q.value);order("limits_week",D.map(k=>m[k]).join(","));delete low[cur];saveLow();dirty=false;$("saveDays").disabled=true};
+for(const i of ["bed","bs","be"])$(i).oninput=()=>{bedDirty=true;$("saveBed").disabled=false};
+$("saveBed").onclick=()=>{if(!$("bs").checkValidity()||!$("be").checkValidity()||!$("bs").value||!$("be").value)return err(T("Lo stop va dalle 16:00 alle 23:59, la ripresa dalle 05:00 alle 09:00."));
+  if(!demo&&!broker)return order("bedtime_enabled","");
+  const b=cons[cur].state.timer.bedtime||{},on=$("bed").checked,bs=$("bs").value,be=$("be").value;if(on!==!!b.enabled)order("bedtime_enabled",on?"ON":"OFF");
+  if(on){if(bs!==(b.start||"").slice(0,5))order("bedtime_alarm",bs);if(be!==(b.end||"").slice(0,5))order("bedtime_end_time",be)}bedDirty=false;$("saveBed").disabled=true};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$("svegb").onclick=()=>{const id=cur,c=cons[id];if(!broker||!c?.on)return err(T("La console non è collegata: riprova quando si ricollega."));if(!sveglia(id,c)||!sbloccabile(c))return render();sblocca(id);render()};
+addEventListener("beforeunload",e=>{if(Object.values(nan).some(r=>r.f===1)){e.preventDefault();e.returnValue=""}});
+addEventListener("pagehide",()=>{if(broker)for(const i in nan)if(nan[i].f===1)rimetti(i)});
+$("auto").checked=auto;$("auto").onchange=e=>{auto=e.target.checked;try{localStorage.setItem(KEY+"-auto",auto?"si":"no")}catch(x){}};
+$("relock").onclick=()=>order("parental_controls","LOCK");
+$("pc").onclick=()=>{if(cons[cur].state.controls?.temp_unlocked)return order("parental_controls","LOCK");if(confirm(T("Sospendere il controllo parentale? Limiti di tempo e blocchi non varranno finché non lo riattivi o la console non viene riavviata.")))order("parental_controls","UNLOCK")};
+$("lvl").onchange=()=>{lvlDirty=true;$("saveLvl").disabled=false};
+$("saveLvl").onclick=()=>{const v=$("lvl").value,o=cons[cur].state.controls?.level;if(!v||(v==="none"&&!confirm(T("Togliere il filtro per età? Si potranno aprire tutti i giochi.")+(LV[o]&&o!=="none"?" "+T("Adesso il livello è «{0}»: ricordalo se vorrai rimetterlo.",T(LV[o])):""))))return;if(!demo&&!broker)return order("restriction_level",v);lvlDirty=false;order("restriction_level",v);$("saveLvl").disabled=true};
+for(const q of document.querySelectorAll(".lng"))q.onchange=e=>{try{localStorage.setItem(LK,e.target.value)}catch(x){}scegliLingua();if(DZ[e.target.value]||e.target.value==="it")LG=e.target.value;document.documentElement.lang=LG;traduci()};
+$("sync").onclick=()=>order("sync_now","PRESS");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&cl&&!cl.connected&&!cl.reconnecting)cl.reconnect()});
+scegliLingua();traduci();
+const sv=store.get();if(sv?.host){$("host").value=sv.host;$("port").value=sv.port;$("user").value=sv.user;$("pref").value=sv.pref||"boreale";$("keep").checked=true;connect(sv)}
+</script></body></html>
