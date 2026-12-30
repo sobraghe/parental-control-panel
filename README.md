@@ -4,11 +4,23 @@
 
 *[Leggi in italiano](README.it.md)*
 
-A web page to manage play time on a modded Nintendo Switch from any device: phone, tablet or computer. It works with [PlayGuard](https://github.com/boreale-labs/PlayGuard) by [JigSawFr](https://github.com/JigSawFr) and its remote access.
+**An unofficial remote control for [PlayGuard](https://github.com/boreale-labs/PlayGuard)** by [JigSawFr](https://github.com/JigSawFr): a web page to manage play time on a modded Nintendo Switch from any device, phone, tablet or computer.
 
 ![Today's time, daily limits and play history](docs/images/panel.png)
 
 *Demo data.*
+
+## Works together with PlayGuard
+
+This panel is a companion to PlayGuard, not a parental control of its own: **without PlayGuard and its remote access it does nothing.** Each part has its job:
+
+| Part | What it does |
+|---|---|
+| **[PlayGuard](https://github.com/boreale-labs/PlayGuard)** by [JigSawFr](https://github.com/JigSawFr), on the console | Applies the limits, the bedtime, the blocks and the PIN. Receives the orders through its agent, Boréale. **Required** |
+| **This panel**, on your phone or computer | Shows PlayGuard's data and sends it your orders. It applies nothing by itself |
+| **[Ask for Time](https://github.com/sobraghe/ask-for-time)**, on the console | Lets your child ask for more time. It can only ask: you decide in the panel, and PlayGuard adds the time. Optional |
+
+The three parts talk through your MQTT broker. This is an independent project: for PlayGuard's own questions and problems, go to [its page](https://github.com/boreale-labs/PlayGuard).
 
 ## What you can do
 
@@ -18,6 +30,8 @@ A web page to manage play time on a modded Nintendo Switch from any device: phon
 - Change the daily limits, the bedtime, the profile and the age filter.
 - Manage several consoles from the same page.
 - Receive your child's requests for more time as notifications, with the optional [Ask for Time](https://github.com/sobraghe/ask-for-time) app.
+
+![A request for more time in the panel, and the notification settings](docs/images/requests.png)
 
 If the internet is down, the limits keep working: they are stored on the console.
 
