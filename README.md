@@ -1,2 +1,61 @@
-# parental-control-panel
-A web panel to manage PlayGuard on a modded Nintendo Switch from your phone or computer, through an MQTT broker.
+> **Private draft, not published yet.** Waiting for PlayGuard 1.5.0 and for encrypted connections (TLS) to work on the console.
+
+# Parental Control panel
+
+*[Leggi in italiano](README.it.md)*
+
+A web page to manage play time on a modded Nintendo Switch from any device: phone, tablet or computer. It works with [PlayGuard](https://github.com/boreale-labs/PlayGuard) by [JigSawFr](https://github.com/JigSawFr) and its remote access.
+
+![Today's time, daily limits and play history](docs/images/panel.png)
+
+*Demo data.*
+
+## What you can do
+
+- See how much time is left, and what was played today and in the last 14 days.
+- Add or take away minutes, or stop play for today.
+- Block all games with one button.
+- Change the daily limits, the bedtime, the profile and the age filter.
+- Manage several consoles from the same page.
+- Receive your child's requests for more time as notifications, with the optional [Ask for Time](https://github.com/sobraghe/ask-for-time) app.
+
+If the internet is down, the limits keep working: they are stored on the console.
+
+## How it works
+
+```
+Panel (your web page)  <->  MQTT broker (flespi)  <->  Boréale agent (on the console)
+```
+
+The panel is a single page that runs in the browser. You put it on your own web space. The server only delivers the page: it needs no PHP and no database, and it never receives your data.
+
+You enter the access token when you sign in. It is not in the page or in this repository.
+
+## Try it
+
+Open `panel/index.html` from your web space and choose **See a demo**. No console or account is needed.
+
+## Install it
+
+You need a Switch with Atmosphère and PlayGuard, the Boréale agent, a flespi account (the Free plan can be enough) and a web space with HTTPS.
+
+**[Follow the guide](docs/GUIDE.md)**: it covers the account, the two limited tokens, the console and the first sign-in.
+
+## Languages
+
+English and Italian. The panel follows the browser's language, and you can change it on the page.
+
+To add a language, translate [`src/languages/en.json`](src/languages/en.json) and run `python build.py`.
+
+## Good to know
+
+- Anyone who has the panel's token can control the console. Keep it private.
+- Tested with flespi only. Other brokers may work if they accept encrypted WebSocket connections at `/mqtt`.
+- This panel does not replace PlayGuard: it needs it on the console.
+
+## Credits and licence
+
+- [PlayGuard](https://github.com/boreale-labs/PlayGuard) and [boreale-link](https://github.com/boreale-labs/boreale-link) by JigSawFr do the real work on the console. This panel contains none of their code.
+- [MQTT.js](https://github.com/mqttjs/MQTT.js) connects the page to the broker. Its licence and those of its components are in [THIRD-PARTY.txt](panel/THIRD-PARTY.txt).
+
+The panel is released under the [MIT licence](LICENSE). It is an independent project, not made or endorsed by Nintendo, Boréale or flespi. Nintendo Switch is a trademark of Nintendo.
