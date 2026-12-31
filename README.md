@@ -39,19 +39,25 @@ If the internet is down, the limits keep working: they are stored on the console
 Panel (your web page)  <->  MQTT broker (flespi)  <->  Boréale agent (on the console)
 ```
 
-The panel is a single page that runs in the browser. You put it on your own web space. The server only delivers the page: it needs no PHP and no database, and it never receives your data.
+The panel is a single page that runs in the browser. You can use the ready-made one or put a copy where you like. The server only delivers the page: it needs no PHP and no database, and it never receives your data.
 
 You enter the access token when you sign in. It is not in the page or in this repository.
 
 ## Try it
 
-Open `panel/index.html` from your web space and choose **See a demo**. No console or account is needed.
+Open **[the ready-made panel](https://sobraghe.github.io/parental-control-panel/)** and choose **See a demo**. No console or account is needed.
 
 ## Install it
 
-You need a Switch with Atmosphère and PlayGuard 1.4.0 or later, the Boréale agent, a flespi account (the Free plan can be enough) and a web space with HTTPS.
+You need a Switch with Atmosphère and PlayGuard 1.4.0 or later, the Boréale agent, and a flespi account (the Free plan can be enough). **You don't need a domain or a web space.** For the page, choose:
 
-**[Follow the guide](docs/GUIDE.md)**: it covers the account, the two limited tokens, the console and the first sign-in.
+| Choice | Good for | Needs |
+|---|---|---|
+| **[Ready-made panel](https://sobraghe.github.io/parental-control-panel/)** | Starting at once | Nothing |
+| **Your own copy on GitHub** | Deciding yourself when it changes | A free GitHub account |
+| **Your own web space** | Those who already have one | HTTPS |
+
+**[Follow the guide](docs/GUIDE.md)**: it covers the account, the two limited tokens, the console, the three choices and the first sign-in.
 
 ## Languages
 

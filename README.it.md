@@ -39,19 +39,25 @@ Se internet non funziona i limiti restano attivi: sono salvati sulla console.
 Pannello (la tua pagina web)  <->  Broker MQTT (flespi)  <->  Agente Boréale (sulla console)
 ```
 
-Il pannello è una sola pagina che gira nel browser. La carichi nel tuo spazio web. Il server la distribuisce e basta: non servono PHP o database e non riceve mai i tuoi dati.
+Il pannello è una sola pagina che gira nel browser. Puoi usare quella già pronta o metterne una copia dove vuoi. Il server la distribuisce e basta: non servono PHP o database e non riceve mai i tuoi dati.
 
 Il token di accesso lo inserisci tu quando entri. Non è nella pagina né in questo repository.
 
 ## Provalo
 
-Apri `panel/index.html` dal tuo spazio web e scegli **Guarda una demo**. Non servono né console né account.
+Apri il **[pannello già pronto](https://sobraghe.github.io/parental-control-panel/)** e scegli **Guarda una demo**. Non servono né console né account.
 
 ## Installalo
 
-Ti servono una Switch con Atmosphère e PlayGuard 1.4.0 o successivo, l'agente Boréale, un account flespi (può bastare il piano gratuito) e uno spazio web in HTTPS.
+Ti servono una Switch con Atmosphère e PlayGuard 1.4.0 o successivo, l'agente Boréale e un account flespi (può bastare il piano gratuito). **Non servono né un dominio né uno spazio web.** Per la pagina puoi scegliere:
 
-**[Segui la guida](docs/GUIDE.it.md)**: spiega l'account, i due token limitati, la console e il primo accesso.
+| Scelta | Adatta a | Serve |
+|---|---|---|
+| **[Pannello già pronto](https://sobraghe.github.io/parental-control-panel/)** | Iniziare subito | Niente |
+| **Una copia tua su GitHub** | Decidere tu quando cambia | Un account GitHub gratuito |
+| **Il tuo spazio web** | Chi ne ha già uno | HTTPS |
+
+**[Segui la guida](docs/GUIDE.it.md)**: spiega l'account, i due token limitati, la console, le tre scelte e il primo accesso.
 
 ## Lingue
 
