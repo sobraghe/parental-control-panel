@@ -2,8 +2,6 @@
 
 *[Read in English](GUIDE.md)*
 
-> **BOZZA PRIVATA, da non pubblicare.** I punti segnati con **[DA VERIFICARE]** vanno provati o ricontrollati quando esce PlayGuard 1.5.0.
-
 Una pagina web per gestire da qualsiasi dispositivo (telefono, tablet o computer) i limiti di tempo impostati con [PlayGuard](https://github.com/boreale-labs/PlayGuard) su una Nintendo Switch con Atmosphère.
 
 Puoi vedere quanto tempo resta e a cosa si è giocato, aggiungere o togliere minuti, fermare il gioco per oggi, bloccare tutti i giochi e cambiare i limiti e l'ora della nanna.
@@ -24,7 +22,7 @@ Non devi aprire porte sul router. Il pannello funziona anche fuori casa.
 
 ## Che cosa ti serve
 
-- Una Switch con Atmosphère e PlayGuard già configurato, con il PIN impostato. **[DA VERIFICARE: versione minima]**
+- Una Switch con Atmosphère e PlayGuard 1.4.0 o successivo già configurato, con il PIN impostato.
 - L'**agente Boréale**, che tiene il collegamento anche quando PlayGuard è chiuso.
 - Un account flespi.
 - Uno spazio web in **HTTPS** dove caricare la pagina. Va bene qualunque hosting, non serve PHP né un database.
@@ -107,7 +105,7 @@ Ripeti gli stessi passaggi, con due differenze:
 
 In **Dati pubblicati** scegli che cosa inviare. Se vuoi condividere il minimo, disattiva **Rete** e **Numero di serie**: al pannello non servono.
 
-> **Attenzione: la porta 1883 non è cifrata.** Il token della console viaggia in chiaro fino a flespi, e chi controlla la rete può leggerlo. È un altro motivo per usare un token limitato e per non collegare la console a Wi-Fi pubblici. La porta cifrata 8883 al momento non resta collegata ([segnalazione](https://github.com/boreale-labs/PlayGuard/discussions/931)). **[DA AGGIORNARE quando è corretta: porta 8883, `ca_file` e certificato]**
+> **Attenzione: la porta 1883 non è cifrata.** Il token della console viaggia in chiaro fino a flespi, e chi controlla la rete può leggerlo. È un altro motivo per usare un token limitato e per non collegare la console a Wi-Fi pubblici. La porta cifrata 8883 al momento non resta collegata ([segnalazione](https://github.com/boreale-labs/PlayGuard/discussions/931)).
 
 Il collegamento tra pannello e flespi, invece, è sempre cifrato.
 

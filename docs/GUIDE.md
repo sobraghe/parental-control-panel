@@ -2,8 +2,6 @@
 
 *[Leggi in italiano](GUIDE.it.md)*
 
-> **PRIVATE DRAFT, not to be published.** Points marked **[TO CHECK]** must be tested or checked again when PlayGuard 1.5.0 is out.
-
 A web page to manage, from any device (phone, tablet or computer), the play-time limits set with [PlayGuard](https://github.com/boreale-labs/PlayGuard) on a Nintendo Switch running Atmosphère.
 
 You can see how much time is left and what was played, add or take away minutes, stop play for today, block all games, and change the limits and the bedtime.
@@ -24,7 +22,7 @@ You don't need to open any port on your router. The panel also works away from h
 
 ## What you need
 
-- A Switch with Atmosphère and PlayGuard already set up, with a PIN. **[TO CHECK: minimum version]**
+- A Switch with Atmosphère and PlayGuard 1.4.0 or later already set up, with a PIN.
 - The **Boréale agent**, which keeps the link up while PlayGuard is closed.
 - A flespi account.
 - A web space with **HTTPS** for the page. Any hosting will do; no PHP or database is needed.
@@ -107,7 +105,7 @@ Repeat the same steps, with two differences:
 
 In **Published data**, choose what to send. To share as little as possible, turn off **Network** and **Serial number**: the panel does not need them.
 
-> **Warning: port 1883 is not encrypted.** The console's token travels to flespi in clear text, and whoever controls the network can read it. This is one more reason to use a limited token and not to connect the console to public Wi-Fi. The encrypted port 8883 does not stay connected for now ([report](https://github.com/boreale-labs/PlayGuard/discussions/931)). **[TO UPDATE when fixed: port 8883, `ca_file` and certificate]**
+> **Warning: port 1883 is not encrypted.** The console's token travels to flespi in clear text, and whoever controls the network can read it. This is one more reason to use a limited token and not to connect the console to public Wi-Fi. The encrypted port 8883 does not stay connected for now ([report](https://github.com/boreale-labs/PlayGuard/discussions/931)).
 
 The connection between the panel and flespi is always encrypted.
 
