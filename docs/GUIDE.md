@@ -16,7 +16,7 @@ Panel (your web page)  <->  flespi (the broker)  <->  Boréale agent (on the con
 
 - The **console** sends its status to flespi and receives commands.
 - **flespi** passes them on. It is an external service with a Free plan.
-- The **panel** is a single page. It runs entirely in the browser: your server only delivers it, and neither receives nor stores your data.
+- The **panel** is a single page. It runs entirely in the browser: the server only delivers it, and neither receives nor stores your data.
 
 You don't need to open any port on your router. The panel also works away from home.
 
@@ -25,7 +25,7 @@ You don't need to open any port on your router. The panel also works away from h
 - A Switch with Atmosphère and PlayGuard 1.4.0 or later already set up, with a PIN.
 - The **Boréale agent**, which keeps the link up while PlayGuard is closed.
 - A flespi account.
-- A web space with **HTTPS** for the page. Any hosting will do; no PHP or database is needed.
+- For the page: nothing, a free GitHub account, or a web space with **HTTPS**. [Step 4](#4-choose-where-to-open-the-panel) explains the three choices.
 
 ## 1. Create the flespi account
 
@@ -109,13 +109,34 @@ In **Published data**, choose what to send. To share as little as possible, turn
 
 The connection between the panel and flespi is always encrypted.
 
-## 4. Upload the panel
+## 4. Choose where to open the panel
 
-1. Download the latest version and extract the `panel` folder.
+You don't need a domain. In all three cases the page is the same, contains no token, and sends your token only to flespi, over an encrypted connection.
+
+### A. Use the ready-made panel
+
+Open **<https://sobraghe.github.io/parental-control-panel/>**. There is nothing to install, and it always shows the latest stable version.
+
+You are trusting this page with your panel's token: whoever publishes the page can change it, and a new version reaches everyone at once. If you prefer to decide for yourself, choose B or C.
+
+### B. Make your own copy on GitHub
+
+You need a free GitHub account.
+
+1. On [the project's page](https://github.com/sobraghe/parental-control-panel), press **Fork**, then **Create fork**.
+2. In your copy, open **Settings › Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, then the **main** branch and the **/ (root)** folder. Press **Save**.
+4. After a few minutes, open `https://YOUR-NAME.github.io/parental-control-panel/panel/`, with your GitHub name in place of `YOUR-NAME`.
+
+The address is public, but anyone who opens it without a token only sees the sign-in form and the demo. To update, press **Sync fork** in your copy when a new stable version comes out.
+
+### C. Upload it to your web space
+
+1. From the [latest release](https://github.com/sobraghe/parental-control-panel/releases/latest), download `parental-control-panel.zip` and extract the `panel` folder.
 2. Upload it to your web space, for example to `https://yoursite.com/panel/`.
 3. Open the address and check that it starts with `https://`.
 
-The page contains no token. Anyone who opens it without one only sees the sign-in form and the demo.
+If you change address later, sign in again there and turn the notifications on again: each address keeps its own.
 
 ## 5. First sign-in
 
@@ -176,6 +197,6 @@ The panel needs an MQTT broker that also accepts **encrypted WebSocket connectio
 2. Then **Sign out**, which deletes the token from that device.
 3. In PlayGuard, turn the link off.
 4. In flespi, delete both tokens.
-5. Delete the folder from your web space.
+5. If you made a copy of the panel, delete it from your web space or from GitHub.
 
 The limits already set on the console stay.
