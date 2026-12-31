@@ -1,5 +1,3 @@
-> **Bozza privata, non ancora pubblicata.** Aspetta PlayGuard 1.5.0 e il funzionamento della connessione cifrata (TLS) sulla console.
-
 # Pannello Parental Control
 
 *[Read in English](README.md)*
@@ -51,21 +49,29 @@ Apri `panel/index.html` dal tuo spazio web e scegli **Guarda una demo**. Non ser
 
 ## Installalo
 
-Ti servono una Switch con Atmosphère e PlayGuard, l'agente Boréale, un account flespi (può bastare il piano gratuito) e uno spazio web in HTTPS.
+Ti servono una Switch con Atmosphère e PlayGuard 1.4.0 o successivo, l'agente Boréale, un account flespi (può bastare il piano gratuito) e uno spazio web in HTTPS.
 
 **[Segui la guida](docs/GUIDE.it.md)**: spiega l'account, i due token limitati, la console e il primo accesso.
 
 ## Lingue
 
-Italiano e inglese. Il pannello segue la lingua del browser e puoi cambiarla dalla pagina.
+Italiano, inglese, francese, tedesco, spagnolo, portoghese e olandese. Il testo originale è in italiano: le correzioni alle altre lingue sono benvenute. Il pannello segue la lingua del browser e puoi cambiarla dalla pagina.
 
-Per aggiungere una lingua, traduci [`src/languages/en.json`](src/languages/en.json) ed esegui `python build.py`.
+Per aggiungere una lingua, copia e traduci [`src/languages/en.json`](src/languages/en.json) ed esegui `python build.py`.
 
 ## Da sapere
 
 - Chi ha il token del pannello può comandare la console. Tienilo per te.
+- Per ora il collegamento della console al broker funziona solo **senza cifratura** (porta 1883): chi controlla la rete può leggere il suo token. Usa un token limitato ed evita i Wi-Fi pubblici: [la guida](docs/GUIDE.it.md) spiega come. Il collegamento tra pannello e broker è sempre cifrato.
+- Provato con PlayGuard 1.4.0 e con una versione di sviluppo della prossima.
 - Provato solo con flespi. Altri broker possono funzionare se accettano connessioni WebSocket cifrate all'indirizzo `/mqtt`.
 - Il pannello non sostituisce PlayGuard: sulla console serve comunque.
+
+## Problemi e idee
+
+È un progetto giovane, provato finora su due console. Se qualcosa non funziona o hai un suggerimento, apri una [segnalazione](https://github.com/sobraghe/parental-control-panel/issues). **Non inserire mai token né il file `link.conf`.**
+
+Le modifiche escono prima come beta (segnate *Pre-release*) e diventano release normali dopo la prova.
 
 ## Crediti e licenza
 
